@@ -2,108 +2,237 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:vm="clr-namespace:KrakowAirQualityApp.ViewModels"
     x:Class="KrakowAirQualityApp.MainPage"
-    x:DataType="vm:AirQualityViewModel"
-    Title="Krakow Air Quality">
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#F0F7FA">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="25"
-            Spacing="20">
+        <VerticalStackLayout Padding="22,28,22,32" Spacing="20">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label
+                        Text="YOUR CITY AIR"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        TextColor="#508EAD" />
+
+                    <Label
+                        Text="Kraków"
+                        FontSize="36"
+                        FontAttributes="Bold"
+                        TextColor="#183A4B" />
+
+                    <Label
+                        Text="Live air quality monitoring"
+                        FontSize="14"
+                        TextColor="#718C9A" />
+
+                </VerticalStackLayout>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="#DFEFF8"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 32"
+                    HeightRequest="65"
+                    WidthRequest="65">
+
+                    <Label
+                        Text="🌤️"
+                        FontSize="30"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+
+                </Border>
+
+            </Grid>
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                Padding="20"
+                StrokeShape="RoundRectangle 28">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="European Air Quality Index"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#183A4B"
+                        HorizontalTextAlignment="Center" />
+
+                    <Grid HeightRequest="195">
+
+                        <GraphicsView
+                            x:Name="AqiGauge"
+                            HeightRequest="175"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Start" />
+
+                        <VerticalStackLayout
+                            VerticalOptions="End"
+                            HorizontalOptions="Center"
+                            Margin="0,0,0,0"
+                            Spacing="0">
+
+                            <Label
+                                x:Name="FaceLabel"
+                                Text="☁️"
+                                FontSize="35"
+                                HorizontalTextAlignment="Center" />
+
+                            <Label
+                                Text="{Binding EuropeanAqi}"
+                                FontSize="38"
+                                FontAttributes="Bold"
+                                TextColor="#183A4B"
+                                HorizontalTextAlignment="Center" />
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Border
+                        BackgroundColor="#E7F5F1"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14,9"
+                        HorizontalOptions="Center">
+
+                        <Label
+                            x:Name="AqiStatusLabel"
+                            Text="Waiting for data"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#367D6C"
+                            HorizontalTextAlignment="Center" />
+
+                    </Border>
+
+                    <ActivityIndicator
+                        IsRunning="{Binding IsBusy}"
+                        IsVisible="{Binding IsBusy}"
+                        Color="#478DBB" />
+
+                    <Label
+                        Text="{Binding StatusMessage}"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center"
+                        TextColor="#6D8794" />
+
+                </VerticalStackLayout>
+
+            </Border>
 
             <Label
-                Text="Krakow Air Quality"
-                FontSize="30"
+                Text="Air details"
+                FontSize="21"
                 FontAttributes="Bold"
-                HorizontalOptions="Center" />
-
-            <Label
-                Text="Live air quality information"
-                FontSize="16"
-                HorizontalOptions="Center" />
-
-            <ActivityIndicator
-                IsRunning="{Binding IsBusy}"
-                IsVisible="{Binding IsBusy}"
-                Color="Purple"
-                HeightRequest="40" />
-
-            <Label
-                Text="{Binding StatusMessage}"
-                FontSize="14"
-                HorizontalOptions="Center" />
+                TextColor="#183A4B" />
 
             <Grid
-                ColumnDefinitions="*,*"
-                RowDefinitions="Auto,Auto"
-                ColumnSpacing="15"
-                RowSpacing="15">
+                ColumnDefinitions="*,*,*"
+                ColumnSpacing="10">
 
-                <Border Grid.Row="0" Grid.Column="0"
-                        Stroke="#DDDDDD"
-                        StrokeThickness="1"
-                        Padding="20">
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="#DFEFF9"
+                    StrokeThickness="0"
+                    Padding="10,18"
+                    StrokeShape="RoundRectangle 20">
 
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="PM10"
-                               FontSize="18"
-                               FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="9">
 
-                        <Label Text="{Binding Pm10, StringFormat='{0:F1} µg/m³'}"
-                               FontSize="25"
-                               TextColor="#6750D8" />
+                        <Label
+                            Text="☁ PM10"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#387B9D" />
+
+                        <Label
+                            Text="{Binding Pm10, StringFormat='{0:F1}'}"
+                            FontSize="25"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#183A4B" />
+
+                        <Label
+                            Text="µg/m³"
+                            FontSize="12"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#678DA1" />
+
                     </VerticalStackLayout>
 
                 </Border>
 
-                <Border Grid.Row="0" Grid.Column="1"
-                        Stroke="#DDDDDD"
-                        StrokeThickness="1"
-                        Padding="20">
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="#EDE6FA"
+                    StrokeThickness="0"
+                    Padding="10,18"
+                    StrokeShape="RoundRectangle 20">
 
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="PM2.5"
-                               FontSize="18"
-                               FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="9">
 
-                        <Label Text="{Binding Pm25, StringFormat='{0:F1} µg/m³'}"
-                               FontSize="25"
-                               TextColor="#6750D8" />
+                        <Label
+                            Text="☁ PM2.5"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#8466B5" />
+
+                        <Label
+                            Text="{Binding Pm25, StringFormat='{0:F1}'}"
+                            FontSize="25"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#183A4B" />
+
+                        <Label
+                            Text="µg/m³"
+                            FontSize="12"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#9788B3" />
+
                     </VerticalStackLayout>
 
                 </Border>
 
-                <Border Grid.Row="1" Grid.Column="0"
-                        Stroke="#DDDDDD"
-                        StrokeThickness="1"
-                        Padding="20">
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#FFF0D7"
+                    StrokeThickness="0"
+                    Padding="10,18"
+                    StrokeShape="RoundRectangle 20">
 
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="European AQI"
-                               FontSize="18"
-                               FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="9">
 
-                        <Label Text="{Binding EuropeanAqi}"
-                               FontSize="25"
-                               TextColor="#6750D8" />
-                    </VerticalStackLayout>
+                        <Label
+                            Text="☀ UV Index"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#AA853B" />
 
-                </Border>
+                        <Label
+                            Text="{Binding UvIndex, StringFormat='{0:F1}'}"
+                            FontSize="25"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#183A4B" />
 
-                <Border Grid.Row="1" Grid.Column="1"
-                        Stroke="#DDDDDD"
-                        StrokeThickness="1"
-                        Padding="20">
+                        <Label
+                            Text="UV level"
+                            FontSize="12"
+                            HorizontalTextAlignment="Center"
+                            TextColor="#AA976B" />
 
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="UV Index"
-                               FontSize="18"
-                               FontAttributes="Bold" />
-
-                        <Label Text="{Binding UvIndex, StringFormat='{0:F1}'}"
-                               FontSize="25"
-                               TextColor="#6750D8" />
                     </VerticalStackLayout>
 
                 </Border>
@@ -111,11 +240,57 @@
             </Grid>
 
             <Button
-                Text="Refresh Data"
+                Text="↻  Refresh Air Quality"
                 Command="{Binding RefreshCommand}"
-                BackgroundColor="#6750D8"
+                HeightRequest="58"
+                CornerRadius="20"
+                BackgroundColor="#478DBB"
                 TextColor="White"
-                FontSize="18" />
+                FontSize="17"
+                FontAttributes="Bold" />
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                Padding="18"
+                StrokeShape="RoundRectangle 20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Air quality scale"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#183A4B" />
+
+                    <Grid
+                        ColumnDefinitions="*,*,*,*,*,*"
+                        ColumnSpacing="3">
+
+                        <BoxView Grid.Column="0" Color="#56B5A2" HeightRequest="9" CornerRadius="4" />
+                        <BoxView Grid.Column="1" Color="#A6CC7B" HeightRequest="9" CornerRadius="4" />
+                        <BoxView Grid.Column="2" Color="#E9C75F" HeightRequest="9" CornerRadius="4" />
+                        <BoxView Grid.Column="3" Color="#EDA15B" HeightRequest="9" CornerRadius="4" />
+                        <BoxView Grid.Column="4" Color="#E47472" HeightRequest="9" CornerRadius="4" />
+                        <BoxView Grid.Column="5" Color="#9662A0" HeightRequest="9" CornerRadius="4" />
+
+                    </Grid>
+
+                    <Label
+                        Text="Good  •  Fair  •  Moderate  •  Poor  •  Very poor  •  Extremely poor"
+                        FontSize="12"
+                        TextColor="#718C9A"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label
+                Text="Data by Open-Meteo • Built with .NET MAUI"
+                FontSize="12"
+                TextColor="#94AAB6"
+                HorizontalTextAlignment="Center" />
 
         </VerticalStackLayout>
     </ScrollView>

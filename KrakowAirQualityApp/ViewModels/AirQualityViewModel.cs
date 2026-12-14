@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -36,10 +37,7 @@ public partial class AirQualityViewModel : ObservableObject
         _service = service;
     }
 
-    private bool CanRefresh()
-    {
-        return !IsBusy;
-    }
+    private bool CanRefresh() => !IsBusy;
 
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private async Task Refresh()
@@ -70,13 +68,19 @@ public partial class AirQualityViewModel : ObservableObject
 
             StatusMessage = "Data loaded successfully.";
         }
+        catch (HttpRequestException ex) when (ex.InnerException is SocketException)
+        {
+            StatusMessage = "No internet connection.";
+        }
         catch (HttpRequestException)
         {
             StatusMessage = "Cannot connect to the server.";
         }
         catch (TaskCanceledException)
         {
-            StatusMessage = "Request timed out. Please try again.";
+            StatusMessage = Connectivity.Current.NetworkAccess != NetworkAccess.Internet
+                ? "No internet connection."
+                : "Request timed out. Please try again.";
         }
         catch (Exception)
         {
