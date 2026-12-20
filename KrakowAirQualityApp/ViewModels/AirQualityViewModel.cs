@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Net.Http;
 using System.Net.Sockets;
 using System.Threading.Tasks;
@@ -12,6 +13,10 @@ namespace KrakowAirQualityApp.ViewModels;
 public partial class AirQualityViewModel : ObservableObject
 {
     private readonly AirQualityService _service;
+    private int _requestVersion;
+
+    [ObservableProperty]
+    private string _selectedCity = "Kraków";
 
     [ObservableProperty]
     private double? _pm10;
@@ -39,21 +44,55 @@ public partial class AirQualityViewModel : ObservableObject
 
     private bool CanRefresh() => !IsBusy;
 
+    partial void OnSelectedCityChanged(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
+
+        _ = LoadAirQualityAsync();
+    }
+
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private async Task Refresh()
     {
+        await LoadAirQualityAsync();
+    }
+
+    private async Task LoadAirQualityAsync()
+    {
+        int requestVersion = ++_requestVersion;
+        string city = SelectedCity;
+
+        if (string.IsNullOrWhiteSpace(city))
+        {
+            return;
+        }
+
+        Pm10 = null;
+        Pm25 = null;
+        EuropeanAqi = null;
+        UvIndex = null;
+
         if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
         {
+            IsBusy = false;
             StatusMessage = "No internet connection.";
             return;
         }
 
         IsBusy = true;
-        StatusMessage = "Loading air quality data...";
+        StatusMessage = $"Loading data for {city}...";
 
         try
         {
-            var data = await _service.GetAirQualityAsync();
+            var data = await _service.GetAirQualityAsync(city);
+
+            if (requestVersion != _requestVersion)
+            {
+                return;
+            }
 
             if (data?.Current == null)
             {
@@ -66,29 +105,42 @@ public partial class AirQualityViewModel : ObservableObject
             EuropeanAqi = data.Current.EuropeanAqi;
             UvIndex = data.Current.UvIndex;
 
-            StatusMessage = "Data loaded successfully.";
+            StatusMessage = $"Data loaded for {city}.";
         }
-        catch (HttpRequestException ex) when (ex.InnerException is SocketException)
+        catch (HttpRequestException ex)
         {
-            StatusMessage = "No internet connection.";
-        }
-        catch (HttpRequestException)
-        {
-            StatusMessage = "Cannot connect to the server.";
+            if (requestVersion == _requestVersion)
+            {
+                StatusMessage =
+                    Connectivity.Current.NetworkAccess != NetworkAccess.Internet ||
+                    ex.InnerException is SocketException
+                        ? "No internet connection."
+                        : "Cannot connect to the server.";
+            }
         }
         catch (TaskCanceledException)
         {
-            StatusMessage = Connectivity.Current.NetworkAccess != NetworkAccess.Internet
-                ? "No internet connection."
-                : "Request timed out. Please try again.";
+            if (requestVersion == _requestVersion)
+            {
+                StatusMessage =
+                    Connectivity.Current.NetworkAccess != NetworkAccess.Internet
+                        ? "No internet connection."
+                        : "Request timed out. Please try again.";
+            }
         }
         catch (Exception)
         {
-            StatusMessage = "An error occurred while loading data.";
+            if (requestVersion == _requestVersion)
+            {
+                StatusMessage = "An error occurred while loading data.";
+            }
         }
         finally
         {
-            IsBusy = false;
+            if (requestVersion == _requestVersion)
+            {
+                IsBusy = false;
+            }
         }
     }
 }

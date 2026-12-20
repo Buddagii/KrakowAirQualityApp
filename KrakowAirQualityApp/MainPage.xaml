@@ -20,7 +20,7 @@
                         TextColor="#508EAD" />
 
                     <Label
-                        Text="Kraków"
+                        Text="{Binding SelectedCity}"
                         FontSize="36"
                         FontAttributes="Bold"
                         TextColor="#183A4B" />
@@ -53,6 +53,41 @@
             <Border
                 BackgroundColor="White"
                 StrokeThickness="0"
+                Padding="16,10"
+                StrokeShape="RoundRectangle 20">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label
+                        Text="📍 SELECT YOUR CITY"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="#508EAD" />
+
+                    <Picker
+                        Title="Choose a city"
+                        SelectedItem="{Binding SelectedCity, Mode=TwoWay}"
+                        FontSize="18"
+                        TextColor="#183A4B"
+                        TitleColor="#718C9A">
+
+                        <Picker.Items>
+                            <x:String>Kraków</x:String>
+                            <x:String>Gdańsk</x:String>
+                            <x:String>Warszawa</x:String>
+                            <x:String>Katowice</x:String>
+                            <x:String>Zakopane</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
                 Padding="20"
                 StrokeShape="RoundRectangle 28">
 
@@ -76,7 +111,6 @@
                         <VerticalStackLayout
                             VerticalOptions="End"
                             HorizontalOptions="Center"
-                            Margin="0,0,0,0"
                             Spacing="0">
 
                             <Label
@@ -97,6 +131,7 @@
                     </Grid>
 
                     <Border
+                        x:Name="AqiStatusBorder"
                         BackgroundColor="#E7F5F1"
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 18"
@@ -267,12 +302,41 @@
                         ColumnDefinitions="*,*,*,*,*,*"
                         ColumnSpacing="3">
 
-                        <BoxView Grid.Column="0" Color="#56B5A2" HeightRequest="9" CornerRadius="4" />
-                        <BoxView Grid.Column="1" Color="#A6CC7B" HeightRequest="9" CornerRadius="4" />
-                        <BoxView Grid.Column="2" Color="#E9C75F" HeightRequest="9" CornerRadius="4" />
-                        <BoxView Grid.Column="3" Color="#EDA15B" HeightRequest="9" CornerRadius="4" />
-                        <BoxView Grid.Column="4" Color="#E47472" HeightRequest="9" CornerRadius="4" />
-                        <BoxView Grid.Column="5" Color="#9662A0" HeightRequest="9" CornerRadius="4" />
+                        <BoxView
+                            Grid.Column="0"
+                            Color="#56B5A2"
+                            HeightRequest="9"
+                            CornerRadius="4" />
+
+                        <BoxView
+                            Grid.Column="1"
+                            Color="#A6CC7B"
+                            HeightRequest="9"
+                            CornerRadius="4" />
+
+                        <BoxView
+                            Grid.Column="2"
+                            Color="#E9C75F"
+                            HeightRequest="9"
+                            CornerRadius="4" />
+
+                        <BoxView
+                            Grid.Column="3"
+                            Color="#EDA15B"
+                            HeightRequest="9"
+                            CornerRadius="4" />
+
+                        <BoxView
+                            Grid.Column="4"
+                            Color="#E47472"
+                            HeightRequest="9"
+                            CornerRadius="4" />
+
+                        <BoxView
+                            Grid.Column="5"
+                            Color="#9662A0"
+                            HeightRequest="9"
+                            CornerRadius="4" />
 
                     </Grid>
 
@@ -294,5 +358,4 @@
 
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
